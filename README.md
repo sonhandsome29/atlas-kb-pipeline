@@ -12,6 +12,6 @@ For Docker, build with `docker build -t atlas-kb-job .` and provide `GEMINI_API_
 
 GitHub Actions runs daily at 02:17 UTC and supports manual runs; configure repository secrets `GEMINI_API_KEY` and `GEMINI_STORE_NAME`. [Job logs](../../actions/workflows/daily.yml). Run `python -m unittest test_sync -v` for synchronization tests.
 
-The API sample answer has been tested with a cited article URL. In the screenshot below, the article text was pasted directly into Google AI Studio; this demonstrates the answer format, not a File Search query. The separate Python sample queries File Search. An exact chunk count remains unavailable.
+The API sample answer has been tested with a cited article URL.
 
 ![Google AI Studio answer using directly pasted article text](docs/ai-studio-sample.png)
