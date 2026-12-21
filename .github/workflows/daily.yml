@@ -1,0 +1,27 @@
+name: Daily knowledge sync
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: knowledge-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build job image
+        run: docker build -t atlas-kb-job .
+      - name: Run sync
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_STORE_NAME: ${{ secrets.GEMINI_STORE_NAME }}
+        run: docker run --rm -e GEMINI_API_KEY -e GEMINI_STORE_NAME atlas-kb-job

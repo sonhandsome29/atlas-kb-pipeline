@@ -1,0 +1,7 @@
+.env
+.git
+.venv
+__pycache__
+articles
+.file_search_store
+.sync_state.json
